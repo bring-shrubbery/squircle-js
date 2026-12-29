@@ -1,5 +1,4 @@
 import { SquircleNoScript } from "@squircle-js/react";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Toaster } from "@/components/ui/toaster";
 
 import "./globals.css";
@@ -7,7 +6,7 @@ import "./prismjs-atom-one-dark.css";
 
 import type { Metadata } from "next";
 import { Cutive_Mono, Inter } from "next/font/google";
-import { Engagement } from "@/components/engagement";
+import { AnalyticsChoice } from "@/components/analytics-choice";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -73,9 +72,7 @@ export default function RootLayout({
 
         <Toaster />
         <SquircleNoScript />
-        <SpeedInsights />
-
-        {process.env.NODE_ENV === "production" && <Engagement />}
+        {process.env.NODE_ENV === "production" && <AnalyticsChoice />}
       </body>
     </html>
   );

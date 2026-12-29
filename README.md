@@ -19,6 +19,16 @@
   </a>
 </p>
 
+## Privacy
+
+The Squircle.js component packages do not send telemetry. Installing or using
+them does not load our website analytics. On [squircle.js.org](https://squircle.js.org/),
+we ask before measuring page performance, reading progress and selected actions.
+See the [website privacy notice](https://squircle.js.org/privacy) and the
+[analytics control](apps/web/components/analytics-choice.tsx) and
+[event code](apps/web/components/monitor-page.ts). The analytics control only
+enables these services on the official production hostname.
+
 ## Features
 
 - 💃 Responsive squircle element that can be used any an intrinsic component.

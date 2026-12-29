@@ -42,6 +42,9 @@ export const SiteFooter = ({ className }: { className?: string }) => {
             </li>
           ))}
         </ul>
+        <Link className={`mt-4 inline-block ${linkClassName}`} href="/privacy">
+          Website privacy and analytics
+        </Link>
       </div>
     </footer>
   );
