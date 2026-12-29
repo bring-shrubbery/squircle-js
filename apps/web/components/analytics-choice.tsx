@@ -4,25 +4,50 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import {
+  analyticsEnabled,
+  type Choice,
+  type Mode,
+} from "@/lib/analytics-policy";
 import { Engagement } from "./engagement";
 
 const key = "squircle:analytics:v1";
 const button =
   "rounded-md border border-current px-4 py-2 font-medium hover:bg-muted";
-type Choice = "allow" | "decline";
+async function getMode(): Promise<Mode> {
+  if (
+    (navigator as Navigator & { globalPrivacyControl?: boolean })
+      .globalPrivacyControl
+  ) {
+    return "off";
+  }
+  try {
+    const response = await fetch("/api/analytics-mode", { cache: "no-store" });
+    if (response.ok) {
+      const { mode } = await response.json();
+      if (mode === "automatic" || mode === "off") {
+        return mode;
+      }
+    }
+  } catch {
+    // A failed region check must never turn analytics on by default.
+  }
+  return "ask";
+}
 
-function readChoice() {
+function readChoice(): Choice {
   try {
     const saved = localStorage.getItem(key);
     return saved === "allow" || saved === "decline" ? saved : null;
   } catch {
-    return null;
+    return "decline";
   }
 }
 
 export function AnalyticsChoice() {
   const pathname = usePathname();
-  const [choice, setChoice] = useState<Choice | null>();
+  const [mode, setMode] = useState<Mode>();
+  const [choice, setChoice] = useState<Choice>(null);
   const [editing, setEditing] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
 
@@ -30,43 +55,63 @@ export function AnalyticsChoice() {
     if (location.hostname !== "squircle.js.org") {
       return;
     }
-    function sync() {
-      const current = readChoice();
-      // Removing script tags does not stop listeners already installed.
-      if (choice === "allow" && current !== "allow") {
-        location.reload();
-        return;
+    let disposed = false;
+    getMode().then((result) => {
+      if (!disposed) {
+        setChoice(
+          new URLSearchParams(location.search).get("analytics") === "off"
+            ? "decline"
+            : readChoice()
+        );
+        setMode(result);
       }
-      setChoice(current);
+    });
+    // Reload on withdrawal to remove listeners installed by both scripts.
+    function sync(event: StorageEvent) {
+      if (event.key === key || event.key === null) {
+        location.reload();
+      }
     }
-    if (choice === undefined) {
-      sync();
+    function restore(event: PageTransitionEvent) {
+      if (event.persisted) {
+        location.reload();
+      }
     }
     window.addEventListener("storage", sync);
-    window.addEventListener("pageshow", sync);
+    window.addEventListener("pageshow", restore);
     return () => {
+      disposed = true;
       window.removeEventListener("storage", sync);
-      window.removeEventListener("pageshow", sync);
+      window.removeEventListener("pageshow", restore);
     };
-  }, [choice]);
+  }, []);
 
-  function choose(next: Choice) {
+  if (!mode) {
+    return null;
+  }
+  if (mode === "off") {
+    return (
+      <p className="pb-6 text-center text-sm">
+        Analytics off · Global Privacy Control
+      </p>
+    );
+  }
+  const enabled = analyticsEnabled(mode, choice);
+  function choose(next: Exclude<Choice, null>) {
     try {
-      if (next === "decline") {
-        localStorage.removeItem(key);
-      }
       localStorage.setItem(key, next);
       setUnavailable(false);
     } catch {
       setUnavailable(true);
-      if (choice === "allow") {
-        location.reload();
+      if (enabled) {
+        // Allow a refusal even if storage is full.
+        location.replace("?analytics=off");
       }
       setChoice("decline");
       setEditing(false);
       return;
     }
-    if (choice === "allow" && next === "decline") {
+    if (enabled && next === "decline") {
       location.reload();
       return;
     }
@@ -74,12 +119,9 @@ export function AnalyticsChoice() {
     setEditing(false);
   }
 
-  if (choice === undefined) {
-    return null;
-  }
   return (
     <>
-      {choice === "allow" && (
+      {enabled && (
         <>
           <Engagement />
           <SpeedInsights />
@@ -95,13 +137,13 @@ export function AnalyticsChoice() {
             page.
           </output>
         )}
-        {choice && !editing ? (
+        {(choice || mode === "automatic") && !editing ? (
           <button
             className="underline underline-offset-4"
             onClick={() => setEditing(true)}
             type="button"
           >
-            Analytics settings · {choice === "allow" ? "On" : "Off"}
+            Analytics settings · {enabled ? "On" : "Off"}
           </button>
         ) : (
           <div

@@ -19,15 +19,21 @@
   </a>
 </p>
 
-## Privacy
+## Website analytics
 
-The Squircle.js component packages do not send telemetry. Installing or using
-them does not load our website analytics. On [squircle.js.org](https://squircle.js.org/),
-we ask before measuring page performance, reading progress and selected actions.
-See the [website privacy notice](https://squircle.js.org/privacy) and the
-[analytics control](apps/web/components/analytics-choice.tsx) and
-[event code](apps/web/components/monitor-page.ts). The analytics control only
-enables these services on the official production hostname.
+This repository contains both the component packages and the [Squircle.js
+website](https://squircle.js.org/). The packages do not send telemetry.
+
+The website uses [Umami](apps/web/components/engagement.tsx) and Vercel Speed
+Insights. Both default to on for US connections and require opt-in elsewhere.
+We honor Global Privacy Control and saved refusals everywhere. We count visits,
+active reading time milestones, scroll depth, code copies and selected link
+clicks to understand which examples and articles help readers. The tracker
+does not send copied text, keystrokes or pointer coordinates.
+
+See the [website privacy notice](https://squircle.js.org/privacy),
+[event code](apps/web/components/monitor-page.ts) and
+[self-hosting notes](apps/web/README.md#analytics).
 
 ## Features
 

@@ -42,9 +42,13 @@ export const SiteFooter = ({ className }: { className?: string }) => {
             </li>
           ))}
         </ul>
-        <Link className={`mt-4 inline-block ${linkClassName}`} href="/privacy">
-          Website privacy and analytics
-        </Link>
+        <p className="mt-4">
+          We use Umami for visits and reading progress and Vercel Speed Insights
+          for site performance.{" "}
+          <Link className={linkClassName} href="/privacy">
+            Website privacy
+          </Link>
+        </p>
       </div>
     </footer>
   );

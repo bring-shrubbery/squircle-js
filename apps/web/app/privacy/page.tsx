@@ -22,19 +22,23 @@ export default function Privacy() {
           packages do not send us telemetry. This notice covers the website,
           including its demos, documentation and blog.
         </p>
-        <h2>Your choice</h2>
+        <h2>How to control analytics</h2>
         <p>
-          We ask for consent before loading optional analytics. You can use the
-          entire site if you decline or leave the question unanswered. We store
-          your choice in this browser’s local storage until you change it or
-          clear site data. Use Analytics settings at the bottom of the page to
-          change your mind. Withdrawing consent stops future measurement and
-          does not affect earlier processing.
+          Vercel estimates your country from your connection’s IP address. Our
+          website uses that estimate to choose a default. If your connection
+          appears to be in the United States, analytics start automatically
+          unless you have declined. Elsewhere, including when we cannot
+          determine your country, we ask before starting analytics. A VPN can
+          affect this estimate. We turn off both analytics tools when we detect
+          Global Privacy Control.
         </p>
         <p>
-          Before we introduced this choice, website analytics loaded
-          automatically. Reading milestones were added on December 29, 2026.
-          Contact us with questions about earlier data.
+          Use Analytics settings at the bottom of any page to decline or allow
+          analytics. We save your explicit choice in this browser’s local
+          storage until you change it or clear site data. Declining stops future
+          measurement. All features work without analytics. We added reading
+          milestones on December 29, 2026. Before we introduced these controls,
+          analytics loaded automatically.
         </p>
         <h2>What analytics measure</h2>
         <p>
@@ -70,7 +74,6 @@ export default function Privacy() {
           .
         </p>
         <p>
-          With your consent,{" "}
           <a href="https://vercel.com/docs/speed-insights/privacy-policy">
             Vercel Speed Insights
           </a>{" "}
@@ -90,7 +93,7 @@ export default function Privacy() {
         <p>
           We rely on our legitimate interests in delivering and securing the
           website and responding to feedback for these functions. They work
-          independently of optional analytics.
+          independently of analytics.
         </p>
         <h2>Retention and your rights</h2>
         <p>

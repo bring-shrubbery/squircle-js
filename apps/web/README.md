@@ -1,3 +1,15 @@
+## Analytics
+
+The [root layout](app/layout.tsx) mounts [analytics settings](components/analytics-choice.tsx)
+in production. Only squircle.js.org can enable our Umami and Vercel Speed Insights
+components. Forks do not load them by default. The [mode endpoint](app/api/analytics-mode/route.ts)
+uses Vercel’s country header and Global Privacy Control to return a request-specific
+[default](lib/analytics-policy.ts). A US connection defaults to on. Other and
+unknown locations require opt-in. A refusal or Global Privacy Control disables both.
+
+See [monitor-page.ts](components/monitor-page.ts) for reading milestones and
+actions. Some links also use Umami’s `data-umami-event` attributes.
+
 ## Getting Started
 
 First, run the development server:
