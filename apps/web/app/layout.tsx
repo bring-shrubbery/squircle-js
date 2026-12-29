@@ -7,7 +7,7 @@ import "./prismjs-atom-one-dark.css";
 
 import type { Metadata } from "next";
 import { Cutive_Mono, Inter } from "next/font/google";
-import Script from "next/script";
+import { Engagement } from "@/components/engagement";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -75,13 +75,7 @@ export default function RootLayout({
         <SquircleNoScript />
         <SpeedInsights />
 
-        {process.env.NODE_ENV === "production" && (
-          <Script
-            data-website-id="462285f6-d3c4-45ce-bb91-fe99a81c97cc"
-            defer
-            src="https://analytics.quassum.com/script.js"
-          />
-        )}
+        {process.env.NODE_ENV === "production" && <Engagement />}
       </body>
     </html>
   );

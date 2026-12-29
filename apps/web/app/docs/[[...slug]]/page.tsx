@@ -49,7 +49,7 @@ export default async function DocsPage({ params }: Props) {
   const Content = await compileMdx(doc.content, mdxComponents);
 
   return (
-    <article>
+    <article data-reading-content="">
       <h1 className="mb-6 font-bold text-3xl">{doc.frontmatter.title}</h1>
       <Content />
 

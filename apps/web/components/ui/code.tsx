@@ -28,8 +28,15 @@ export const Code = ({
 
         <button
           className="absolute top-2.5 right-2 flex h-8 w-8 items-center justify-center p-0.5"
-          onClick={() => {
-            navigator.clipboard.writeText(copyContent).catch(console.error);
+          onClick={async (event) => {
+            const button = event.currentTarget;
+            try {
+              await navigator.clipboard.writeText(copyContent);
+            } catch {
+              toast.toast({ title: "Unable to copy code" });
+              return;
+            }
+            button.dispatchEvent(new Event("code-copied", { bubbles: true }));
             toast.toast({
               title: "Code copied!",
             });

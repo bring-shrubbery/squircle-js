@@ -50,7 +50,7 @@ export default async function BlogPost({ params }: Props) {
   const Content = await compileMdx(post.content, mdxComponents);
 
   return (
-    <article>
+    <article data-reading-content="">
       <header className="mb-8">
         <h1 className="mb-2 font-bold text-3xl">{post.frontmatter.title}</h1>
         <time className="text-muted-foreground text-sm">
