@@ -46,7 +46,7 @@ export async function compileMdx(
   components: Record<string, ComponentType<any>> = {}
 ): Promise<ComponentType> {
   const { default: Content } = await evaluate(source, {
-    ...(jsxRuntime as Record<string, unknown>),
+    ...jsxRuntime,
     remarkPlugins: [remarkGfm],
     useMDXComponents: () => components,
   });
