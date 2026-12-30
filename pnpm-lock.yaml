@@ -184,8 +184,8 @@ importers:
   apps/web:
     dependencies:
       '@futurebase/feedback':
-        specifier: ^0.1.2
-        version: 0.1.2(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(typescript@5.9.3)
+        specifier: ^1.0.0
+        version: 1.0.0(next@15.5.19(@babel/core@7.29.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(typescript@5.9.3)
       '@mdx-js/mdx':
         specifier: ^3.1.1
         version: 3.1.1
@@ -1033,8 +1033,8 @@ packages:
   '@floating-ui/utils@0.2.10':
     resolution: {integrity: sha512-aGTxbpbg8/b5JfU1HXSrbH3wXZuLPJcNEcZQFMxLs3oSzgtVu6nFPkbbGGUvBcUjKV2YyB9Wxxabo+HEH9tcRQ==}
 
-  '@futurebase/feedback@0.1.2':
-    resolution: {integrity: sha512-0uxOye3DZ5J3CTkR/NjdXILPOohajYeLqIvIXutU1q7tchD5ob+gkaqLc1wvYVkwOqoFliVceqGKJOnv5SYkBw==}
+  '@futurebase/feedback@1.0.0':
+    resolution: {integrity: sha512-bZzg9j9YinmapTD6HcOC/ea2x9yFI2+XFEd5IttZ7OL99QNs44PJXUUWI/qKLlrVOO1jg7+u71jrUvo4bHnD2A==}
     peerDependencies:
       react: '>=18.0.0'
       react-dom: '>=18.0.0'
@@ -2486,18 +2486,32 @@ packages:
       '@vue/compiler-sfc':
         optional: true
 
-  '@trpc/client@11.16.0':
-    resolution: {integrity: sha512-TxIzm7OoK3baKZ0XCbuMUbI3GhgjcbKHIc4nWVKaRpCRnbSh0T31BT6fTPYwtnA/Nur8pBCGqC2B4J5hEPiPFQ==}
-    hasBin: true
+  '@trpc/client@11.36.14':
+    resolution: {integrity: sha512-VCQ6Yp72Qq23TgpWEUgaWMl2Yn9+XUY5XOemvm9Bb3wG9JwSQiV00hbGS0SkoIol7GtE/ZOcZXIIwXbB7s5fxg==}
     peerDependencies:
-      '@trpc/server': 11.16.0
+      '@trpc/server': 11.36.14
       typescript: '>=5.7.2'
 
-  '@trpc/server@11.16.0':
-    resolution: {integrity: sha512-XgGuUMddrUTd04+za/WE5GFuZ1/YU9XQG0t3VL5WOIu2JspkOlq6k4RYEiqS6HSJt+S0RXaPdIoE2anIP/BBRQ==}
-    hasBin: true
+  '@trpc/server@11.36.14':
+    resolution: {integrity: sha512-Q902FJrSXOtBwlUtymT0t5k0RzgZoub+VFdMrV8llJcp8skKUwWsiFwC9BTHryfKV+NaPzdtNl9hQs+gjetJfQ==}
     peerDependencies:
+      '@types/aws-lambda': '*'
+      '@types/express': '*'
+      '@types/ws': '*'
+      fastify: '*'
+      next: '*'
       typescript: '>=5.7.2'
+    peerDependenciesMeta:
+      '@types/aws-lambda':
+        optional: true
+      '@types/express':
+        optional: true
+      '@types/ws':
+        optional: true
+      fastify:
+        optional: true
+      next:
+        optional: true
 
   '@turbo/darwin-64@2.9.18':
     resolution: {integrity: sha512-9f27peFu16ur8c0v9nUFUEyBnbKuuFsUTjHFWfmwGfzySBXbHwzU44QhZon6Mznz0cHsIr3984NQj/bVrnGSRw==}
@@ -2609,6 +2623,7 @@ packages:
 
   '@ungap/structured-clone@1.3.0':
     resolution: {integrity: sha512-WmoN8qaIAo7WTYWbAZuG8PYEhn5fkz7dZrqTBZ7dtt//lL2Gwms1IcnQ5yHqjDfX8Ft5j4YzDM23f87zBfDe9g==}
+    deprecated: Potential CWE-502 - Update to 1.3.1 or higher
 
   '@vercel/speed-insights@1.3.1':
     resolution: {integrity: sha512-PbEr7FrMkUrGYvlcLHGkXdCkxnylCWePx7lPxxq36DNdfo9mcUjLOmqOyPDHAOgnfqgGGdmE3XI9L/4+5fr+vQ==}
@@ -3412,6 +3427,7 @@ packages:
   glob@13.0.1:
     resolution: {integrity: sha512-B7U/vJpE3DkJ5WXTgTpTRN63uV42DseiXXKMwG14LQBXmsdeIoHAPbU/MEo6II0k5ED74uc2ZGTC6MwHFQhF6w==}
     engines: {node: 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   globby@11.1.0:
     resolution: {integrity: sha512-jhIXaOzy1sb8IyocaruWSn1TjmnBVs8Ayhcy83rmxNJ8q2uWKCAj3CnJY+KpGSXCueAPc0i05kVvVKtP1t9S3g==}
@@ -5191,6 +5207,9 @@ packages:
   zod@4.3.6:
     resolution: {integrity: sha512-rftlrkhHZOcjDwkGlnUtZZkvaPHCsDATp4pGpuOOMDaTdDDXF91wuVDJoWoPsKX/3YPQ5fHuF3STjcYyKr+Qhg==}
 
+  zod@4.6.7:
+    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
+
   zwitch@2.0.4:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==}
 
@@ -5800,16 +5819,21 @@ snapshots:
 
   '@floating-ui/utils@0.2.10': {}
 
-  '@futurebase/feedback@0.1.2(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(typescript@5.9.3)':
+  '@futurebase/feedback@1.0.0(next@15.5.19(@babel/core@7.29.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(typescript@5.9.3)':
     dependencies:
-      '@trpc/client': 11.16.0(@trpc/server@11.16.0(typescript@5.9.3))(typescript@5.9.3)
-      '@trpc/server': 11.16.0(typescript@5.9.3)
+      '@trpc/client': 11.36.14(@trpc/server@11.36.14(next@15.5.19(@babel/core@7.29.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(typescript@5.9.3))(typescript@5.9.3)
+      '@trpc/server': 11.36.14(next@15.5.19(@babel/core@7.29.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(typescript@5.9.3)
       superjson: 2.2.6
-      zod: 4.3.6
+      zod: 4.6.7
     optionalDependencies:
       react: 19.0.0
       react-dom: 19.0.0(react@19.0.0)
     transitivePeerDependencies:
+      - '@types/aws-lambda'
+      - '@types/express'
+      - '@types/ws'
+      - fastify
+      - next
       - typescript
 
   '@img/colour@1.0.0':
@@ -7141,14 +7165,16 @@ snapshots:
     optionalDependencies:
       '@vue/compiler-sfc': 3.5.32
 
-  '@trpc/client@11.16.0(@trpc/server@11.16.0(typescript@5.9.3))(typescript@5.9.3)':
+  '@trpc/client@11.36.14(@trpc/server@11.36.14(next@15.5.19(@babel/core@7.29.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(typescript@5.9.3))(typescript@5.9.3)':
     dependencies:
-      '@trpc/server': 11.16.0(typescript@5.9.3)
+      '@trpc/server': 11.36.14(next@15.5.19(@babel/core@7.29.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(typescript@5.9.3)
       typescript: 5.9.3
 
-  '@trpc/server@11.16.0(typescript@5.9.3)':
+  '@trpc/server@11.36.14(next@15.5.19(@babel/core@7.29.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(typescript@5.9.3)':
     dependencies:
       typescript: 5.9.3
+    optionalDependencies:
+      next: 15.5.19(@babel/core@7.29.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
 
   '@turbo/darwin-64@2.9.18':
     optional: true
@@ -10277,5 +10303,7 @@ snapshots:
   zimmerframe@1.1.4: {}
 
   zod@4.3.6: {}
+
+  zod@4.6.7: {}
 
   zwitch@2.0.4: {}
